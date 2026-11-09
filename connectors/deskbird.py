@@ -104,6 +104,9 @@ class DeskbirdConnector:
                 parts.append("✈️ **En déplacement**")
             elif op_type == "absent":
                 parts.append(f"🌴 **{custom_name or 'Absent / Congé'}**")
+            elif op_type == "public_holiday" or custom_name == "public_holiday":
+                label = custom_name if custom_name and custom_name != "public_holiday" else "Férié"
+                parts.append(f"🏖️ **{label}**")
             else:
                 label = custom_name or op_type or "Planifié"
                 parts.append(f"📌 **{label}**")
